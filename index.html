@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5f8">
+<title>Deep Talk Cards ♡</title>
+<style>
+:root{--pink:#c34f7b;--ink:#58394b;--muted:#987487;--paper:#fff7fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 10%,#ffe4ef,transparent 30%),radial-gradient(circle at 90% 80%,#e8e4ff,transparent 28%),#fff9fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:24px}
+main{max-width:760px;margin:auto}.hero{text-align:center;padding:18px 0 22px}.hero h1{margin:0;color:var(--pink);font-size:clamp(2rem,7vw,3.2rem);letter-spacing:2px}.hero p{margin:7px 0;color:var(--muted)}
+.panel{background:#fff;border:1px solid #f2dce6;border-radius:24px;padding:20px;box-shadow:0 12px 35px #b75b8012;margin:14px 0}
+h2{font-size:1.05rem;margin:0 0 12px}.categories{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 15px;background:#f7e8ef;color:#78465e;transition:.18s}
+button:hover{transform:translateY(-1px)}button.active,.primary{background:var(--pink);color:white}
+.card{min-height:290px;border-radius:22px;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#f8ddea;cursor:pointer;transition:background .2s}
+.card .emoji{font-size:2.5rem}.card .category{font-size:.85rem;font-weight:700;letter-spacing:1px;color:#875c72;margin:12px 0}
+.card h2{font-size:clamp(1.35rem,4vw,2rem);line-height:1.55;max-width:540px}
+.card small{color:#875c72;margin-top:16px}.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1}
+.primary{width:100%;font-weight:700;padding:14px;margin-top:14px}
+.turn{text-align:center;background:#fff3f7;border-radius:14px;padding:12px;margin-top:12px;color:#a45c7c;font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:520px){body{padding:14px}.panel{padding:15px}.card{min-height:260px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>♡ DEEP TALK ♡</h1><p>คำถามเล็ก ๆ เพื่อให้หัวใจใกล้กันมากขึ้น</p><span>💞 COUPLE EDITION</span></header>
+<section class="panel">
+<h2>เลือกหมวดคำถาม</h2><div class="categories" id="categories"></div>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>YOUR QUESTION</strong><span id="count" style="color:#987487">เปิดแล้ว 0 ใบ</span></div>
+<div class="card" id="card" role="button" tabindex="0" aria-label="การ์ดคำถาม">
+<div class="emoji">♡</div><div class="category">TAP TO DRAW</div><h2>พร้อมเปิดใจคุยกันหรือยัง?</h2><small>กดปุ่มด้านล่างเพื่อสุ่มการ์ด</small>
+</div>
+<button class="primary" id="draw">✦ สุ่มการ์ดใบใหม่</button>
+<div class="actions"><button id="flip">พลิกการ์ด</button><button id="switch">เปลี่ยนคนตอบ · คนที่ 1</button><button id="reset">เริ่มใหม่</button></div>
+<div class="turn" id="turn">🎀 ตอนนี้ถึงตาของคนที่ 1</div>
+</section>
+<footer>Made with love ♡ · ไม่มีคำตอบผิด และข้ามคำถามได้เสมอ</footer>
+</main>
+<script>
+const decks=[
+{name:"ทำความรู้จัก",emoji:"🌷",color:"#F8DDE9",qs:["สิ่งแรกที่ทำให้เธอสนใจเรา คืออะไร?","มีเรื่องอะไรเกี่ยวกับตัวเองที่อยากให้เราเข้าใจมากขึ้น?","วันธรรมดาแบบไหนที่ทำให้เธอมีความสุขที่สุด?","มีนิสัยอะไรของเราที่เธอแอบชอบ?","ถ้าให้บรรยายความสัมพันธ์ของเราเป็นเพลงหนึ่งเพลง จะเป็นเพลงอะไร?"]},
+{name:"ความรัก",emoji:"💕",color:"#F9D5DF",qs:["สำหรับเธอ ความรักที่ดีควรเป็นแบบไหน?","ช่วงเวลาไหนที่ทำให้เธอรู้สึกว่าถูกรักมากที่สุด?","อะไรคือสิ่งเล็ก ๆ ที่เราทำแล้วทำให้เธอยิ้มได้?","เธอคิดว่าความรักต้องใช้ความพยายามมากแค่ไหน?","อะไรทำให้เธอมั่นใจว่าอยากมีเราอยู่ในชีวิต?"]},
+{name:"ความรู้สึก",emoji:"☁️",color:"#E5E0F8",qs:["มีอะไรที่เธออยากพูดกับเราแต่ยังไม่เคยกล้าพูดไหม?","เวลาเสียใจ เธออยากให้เราปลอบแบบไหน?","มีช่วงเวลาไหนในความสัมพันธ์ที่เธอรู้สึกไม่มั่นใจบ้าง?","อะไรคือสิ่งที่เธอกลัวที่สุดในการมีความรัก?","ตอนนี้มีเรื่องอะไรที่อยู่ในใจและอยากให้เรารับฟังไหม?"]},
+{name:"ความสัมพันธ์",emoji:"🫶",color:"#DDECE5",qs:["เรามีอะไรที่ควรปรับเข้าหากันมากที่สุด?","เวลาทะเลาะกัน เธออยากให้เราจัดการปัญหาแบบไหน?","มีขอบเขตอะไรในความสัมพันธ์ที่เธออยากให้เราเคารพ?","อะไรที่ทำให้เธอรู้สึกปลอดภัยเมื่ออยู่กับเรา?","เธอคิดว่าเรารับฟังกันดีพอหรือยัง?"]},
+{name:"อนาคต",emoji:"🌈",color:"#F8E9C9",qs:["ถ้าอีก 5 ปีเรายังอยู่ด้วยกัน เธออยากให้ชีวิตเราเป็นแบบไหน?","มีสถานที่ไหนที่อยากไปกับเราสักครั้งไหม?","เธออยากสร้างความทรงจำอะไรกับเรามากที่สุด?","เป้าหมายอะไรที่อยากให้เราสนับสนุนกัน?","ถ้าวันหนึ่งทุกอย่างยากขึ้น เธออยากให้เราผ่านมันไปด้วยกันอย่างไร?"]},
+{name:"Deepest Talk",emoji:"🌙",color:"#DDE0F5",qs:["เธอเคยรู้สึกโดดเดี่ยวทั้งที่มีคนอยู่ข้าง ๆ ไหม?","มีบาดแผลในอดีตอะไรที่ยังส่งผลต่อความรักของเธอไหม?","เธอคิดว่าเราเห็นตัวตนที่แท้จริงของเธอมากแค่ไหน?","ถ้าสามารถย้อนกลับไปแก้ไขเรื่องหนึ่งในชีวิตได้ เธอจะเลือกเรื่องอะไร?","มีอะไรที่กลัวว่าจะสูญเสียมากที่สุดในชีวิต?"]}
+];
+let category="ทั้งหมด",current=null,seen=new Set(),turn=1;
+const $=s=>document.querySelector(s), pool=()=>decks.filter(d=>category==="ทั้งหมด"||d.name===category).flatMap(d=>d.qs.map(q=>({...d,q})));
+function renderCategories(){const names=["ทั้งหมด",...decks.map(d=>d.name)];$("#categories").innerHTML="";names.forEach(n=>{let b=document.createElement("button");b.textContent=n==="ทั้งหมด"?"✨ ทั้งหมด":decks.find(d=>d.name===n).emoji+" "+n;b.className=n===category?"active":"";b.onclick=()=>{category=n;current=null;seen.clear();renderCategories();renderCard();updateCount()};$("#categories").append(b)})}
+function renderCard(){const c=$("#card");if(!current){c.style.background="#f8ddea";c.innerHTML='<div class="emoji">♡</div><div class="category">TAP TO DRAW</div><h2>พร้อมเปิดใจคุยกันหรือยัง?</h2><small>กดปุ่มด้านล่างเพื่อสุ่มการ์ด</small>';return}c.style.background=current.color;c.innerHTML=`<div class="emoji">${current.emoji}</div><div class="category">${current.name}</div><h2>${current.q}</h2><small>ตอบอย่างสบายใจ · ข้ามได้ถ้ายังไม่พร้อม</small>`}
+function updateCount(){$("#count").textContent=`เปิดแล้ว ${seen.size} / ${pool().length} ใบ`}
+function draw(){let p=pool(),available=p.filter(x=>!seen.has(x.q));if(!available.length){seen.clear();available=p}current=available[Math.floor(Math.random()*available.length)];seen.add(current.q);renderCard();updateCount()}
+$("#draw").onclick=draw;$("#card").onclick=()=>current?$("#card").classList.toggle("flipped"):draw();$("#card").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#card").click()}};
+$("#flip").onclick=()=>current?alert("คำถามของการ์ดนี้คือ\\n\\n"+current.q):draw();
+$("#switch").onclick=()=>{turn=turn===1?2:1;$("#switch").textContent=`เปลี่ยนคนตอบ · คนที่ ${turn}`;$("#turn").textContent=`🎀 ตอนนี้ถึงตาของคนที่ ${turn}`};
+$("#reset").onclick=()=>{current=null;seen.clear();turn=1;$("#switch").textContent="เปลี่ยนคนตอบ · คนที่ 1";$("#turn").textContent="🎀 ตอนนี้ถึงตาของคนที่ 1";renderCard();updateCount()};
+renderCategories();updateCount();
+</script>
+</body></html>
